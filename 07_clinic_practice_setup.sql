@@ -25,6 +25,14 @@ CREATE TABLE raw.patients (
     patient_id TEXT, patient_name TEXT, sex TEXT,
     age TEXT, city TEXT, phone_number TEXT
 );
+SELECT * FROM raw.patients
+LIMIT 12;
+
+SELECT * FROM raw.visits
+LIMIT 12;
+
+SELECT * FROM raw.payments
+LIMIT 12;
 
 CREATE TABLE raw.visits (
     visit_id TEXT, patient_id TEXT, visit_date TEXT,

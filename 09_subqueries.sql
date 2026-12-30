@@ -102,3 +102,15 @@ WHERE amount_paid::NUMERIC > (
 )
 ORDER BY payment_id
 LIMIT 10;
+
+--Problem: the manager asks, "On average, how many visits does each patient make?" 
+--You need two steps: count the visits for each patient, then average those counts.
+-- Step 1: count the visits for each identified patient.
+SELECT ROUND(AVG(visit_count), 2) AS average_visits
+FROM (
+  SELECT patient_id,
+       COUNT(DISTINCT visit_id) AS visit_count
+FROM raw.visits
+WHERE patient_id <> '9999'
+GROUP BY patient_id 
+) AS patient_visits;
